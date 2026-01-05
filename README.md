@@ -22,22 +22,41 @@ A pair of screenshot and screen recording tools for MangoWC.
 - **Auto-Save**: Saves video and copies file URI to clipboard.
 - **Safe Termination**: Uses SIGINT to cleanly stop recording and ensure valid MP4 files.
 
+## Requirements
+
+### Core Dependencies
+- **Python 3.10+**
+- **GTK4**
+- **GTK4 Layer Shell** (`gtk4-layer-shell`)
+- **PyGObject** (`python-gobject`)
+
+### Tools
+- **grim**: For screen capture (MangoShooter)
+- **wf-recorder**: For screen recording (MangoRecorder)
+- **mmsg**: MangoWC IPC tool (REQUIRED for active monitor detection)
+- **wl-clipboard**: For clipboard integration (`wl-copy`)
+- **ffmpeg**: For video post-processing/cropping (MangoRecorder)
+- **wlr-randr**: Fallback monitor detection
+
 ## Installation
 
-Dependencies:
+### Arch / CachyOS
 ```bash
-# Arch/CachyOS
-pacman -S python-gobject gtk4 gtk4-layer-shell grim wf-recorder wl-clipboard ffmpeg
+sudo pacman -S python-gobject gtk4 gtk4-layer-shell grim wf-recorder wl-clipboard ffmpeg wlr-randr
 ```
 
-Install scripts:
+### Install Scripts
 ```bash
-# Make executable
+# Clone the repository
+git clone https://github.com/thatsjor/mangoshooter.git
+cd mangoshooter
+
+# Make executable (should be already)
 chmod +x mangoshooter mangorecorder
 
 # Move to path
-sudo mv mangoshooter /usr/local/bin/
-sudo mv mangorecorder /usr/local/bin/
+sudo cp mangoshooter /usr/local/bin/
+sudo cp mangorecorder /usr/local/bin/
 ```
 
 ## Usage
